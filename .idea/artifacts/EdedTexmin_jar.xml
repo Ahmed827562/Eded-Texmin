@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="EdedTexmin:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/EdedTexmin_jar</output-path>
+    <root id="archive" name="EdedTexmin.jar">
+      <element id="module-output" name="EdedTexmin" />
+    </root>
+  </artifact>
+</component>
