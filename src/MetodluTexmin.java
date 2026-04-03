@@ -2,10 +2,11 @@ import java.util.Scanner;
 import java.util.Random;
 public class MetodluTexmin {
     Random rand = new Random();
+    Scanner sc = new Scanner(System.in);
     int luckGame = 10;
-    int numberRandom = 100;
+    int numberRandom=100;
     int guess;
-    int number = rand.nextInt(numberRandom);
+    int number;
     boolean gameEnd=false;
 
     public static void main(String[] args) {
@@ -14,16 +15,15 @@ public class MetodluTexmin {
     }
 
     public void start() {
-        Scanner sc = new Scanner(System.in);
         System.out.println("Başlamaq üçün - 1");
         System.out.println("Ayarlara girmək üçün - 2");
         int secim = sc.nextInt();
         if (secim == 1) startGame();
         else if (secim == 2) settings();
+        else System.out.println("Səhv girdiz!");
     }
 
     public void settings() {
-        Scanner sc = new Scanner(System.in);
         System.out.print("Şansınız - ");
         this.luckGame = sc.nextInt();
         System.out.print("\nEded Hansi Araliqlarda Olsun = 1 - .. ");
@@ -38,14 +38,18 @@ public class MetodluTexmin {
     }
 
     public void game() {
-        Scanner sc = new Scanner(System.in);
-        for(int i = 0;i!=luckGame;i++) {
+        int number = rand.nextInt(numberRandom)+1;
+        this.number = number;
+        for(int i = 0;i < luckGame;i++) {
             System.out.print("\nTexmin : ");
             this.guess = sc.nextInt();
             check();
             if(gameEnd) break;
         }
-        System.out.println("Şanslarınız Bitdi!");
+        if (!gameEnd) {
+            System.out.println("Uduzdunuz! Doğru ədəd = " + number);
+        }
+
     }
 
     public void check() {
